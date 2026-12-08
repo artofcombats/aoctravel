@@ -313,6 +313,95 @@
   .b .pos{color:var(--accent)}
   .b .neg{color:var(--clay)}
 
+  /* ---------- 還錢整理（#settle 獨立頁，從費用頁的入口進來；全部限定在 #p-settle 裡） ---------- */
+  #p-settle .mepick{display:flex;align-items:center;gap:10px;margin:6px 0 12px;font-weight:700}
+  #p-settle .mepick select{width:auto;min-width:150px;font-size:16px;font-weight:700}
+  #p-settle .mine{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 17px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+  #p-settle .mine .lab{font-size:13.5px;color:var(--ink-2)}
+  #p-settle .mine .big{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-weight:600;font-size:clamp(30px,9vw,40px);line-height:1.05;margin-top:2px}
+  #p-settle .mine .big.done{color:var(--accent);font-family:inherit;font-size:24px;font-weight:700}
+  #p-settle .mine-empty{color:var(--ink-2);font-size:14.5px}
+  #p-settle .tx{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+  #p-settle .tx .amt,#p-settle .pq .amt{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+  #p-settle .tx .amt{margin-left:auto}
+  #p-settle button.sm{padding:8px 14px;align-self:center;min-height:38px}
+  #p-settle .bar{height:9px;border-radius:99px;background:var(--panel-2);overflow:hidden;display:flex}
+  #p-settle .bar i{display:block;height:100%;background:var(--accent)}
+  #p-settle .bar i.p{background:repeating-linear-gradient(135deg,var(--gold) 0 4px,var(--gold-soft) 4px 8px)}
+  #p-settle .bline{font-size:12.5px;color:var(--ink-3);margin-top:5px;font-variant-numeric:tabular-nums}
+  #p-settle .pq{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--gold-soft);border-radius:10px;padding:10px 12px;font-size:14px}
+  #p-settle .pq .acts{margin-left:auto;display:flex;gap:6px}
+  #p-settle .hist{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-2)}
+  #p-settle .hist div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  #p-settle .hist .amt{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;color:var(--ink)}
+  #p-settle .st{font-size:11.5px;padding:1px 7px;border-radius:5px;background:var(--panel-2);color:var(--ink-3);white-space:nowrap}
+  #p-settle .st.ok{background:var(--accent-soft);color:var(--accent)}
+  #p-settle .st.wait{background:var(--gold-soft);color:var(--gold)}
+  #p-settle .st.no{background:var(--clay-soft);color:var(--clay)}
+  #p-settle .lk{background:none;border:none;padding:2px 4px;font-size:12.5px;color:var(--ink-3);text-decoration:underline;cursor:pointer}
+  #p-settle details.how summary{cursor:pointer;font-size:13.5px;color:var(--accent);font-weight:700;list-style:none}
+  #p-settle details.how summary::-webkit-details-marker{display:none}
+  #p-settle details.how summary::before{content:"▸ "}
+  #p-settle details.how[open] summary::before{content:"▾ "}
+  #p-settle .calc{margin-top:8px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+  #p-settle .calc details summary{display:flex;justify-content:space-between;gap:10px;padding:5px 0;cursor:pointer;list-style:none}
+  #p-settle .calc details summary::-webkit-details-marker{display:none}
+  #p-settle .calc .r{display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+  #p-settle .calc .r.tot{border-top:1px solid var(--line-strong);font-weight:700;margin-top:2px;padding-top:7px}
+  #p-settle .calc .n{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #p-settle .calc .u{text-decoration:underline dotted;text-underline-offset:3px}
+  #p-settle .calc ul{margin:0 0 6px;padding:6px 10px;list-style:none;background:var(--panel-2);border-radius:8px;font-size:12.5px;color:var(--ink-2)}
+  #p-settle .calc li{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+  #p-settle .psum{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px}
+  #p-settle .psum .t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;margin-bottom:7px}
+  #p-settle .psum .t b{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+  #p-settle .plist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+  #p-settle .pr{border-top:1px solid var(--line)}
+  #p-settle .pr:first-child{border-top:none}
+  #p-settle .pr > summary,#p-settle .pr > .h{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 13px;font-size:14px;list-style:none}
+  #p-settle .pr > summary{cursor:pointer}
+  #p-settle .pr > summary::-webkit-details-marker{display:none}
+  #p-settle .pr.me{background:var(--accent-soft)}
+  #p-settle .pr .nm2{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #p-settle .pr .rt{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap;text-align:right;min-width:6.5em}
+  #p-settle .pr .rt.ok{color:var(--accent);font-family:inherit;font-weight:700}
+  #p-settle .pr .rt.wait{color:var(--gold);font-family:inherit;font-weight:700}
+  #p-settle .pr .hist{padding:0 13px 10px calc(5.2em + 23px)}
+  #p-settle .rech{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  #p-settle .rech h2{margin:0}
+  /* 分帳紀錄卡片：精簡一行，點了才展開 */
+  #p-settle .ec{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+  #p-settle .ec-h{display:grid;grid-template-columns:minmax(0,1fr) auto 12px;gap:10px;align-items:center;padding:11px 13px;min-height:44px;line-height:1.35;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+  #p-settle .ec-h .t{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #p-settle .ec-h .a{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;white-space:nowrap;text-align:right}
+  #p-settle .ec-h .a.pay{color:var(--gold)}
+  #p-settle .ec-h .a .k{font-family:inherit;font-size:11.5px;font-weight:700;margin-right:5px}
+  #p-settle .ec-h .cv{font-style:normal;color:var(--ink-3);font-size:15px;transition:transform .15s}
+  #p-settle .ec.open .cv{transform:rotate(90deg)}
+  #p-settle .ec-d{border-top:1px solid var(--line);margin:0 13px;padding:9px 0 11px;display:flex;flex-direction:column;gap:5px;font-size:13.5px}
+  #p-settle .ec-d .r{display:flex;justify-content:space-between;gap:10px}
+  #p-settle .ec-d .r > span{color:var(--ink-2)}
+  #p-settle .ec-d .r.me b{color:var(--accent)}
+  #p-settle .ec-d .n{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #p-settle .ec-d .nms{font-size:12.5px;color:var(--ink-3);line-height:1.6}
+  #p-settle .ec-d .del{align-self:flex-end;margin-top:3px;background:none;border:1px solid var(--clay-soft);color:var(--clay);border-radius:8px;padding:7px 14px;min-height:36px;font-size:13px;cursor:pointer}
+  #p-settle .ec-d .del:hover{background:var(--clay-soft)}
+  /* 付款／收款表單：在按鈕正下方展開 */
+  #p-settle .payf{background:var(--panel-2);border:1px solid var(--line-strong);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;scroll-margin:12px 0 calc(96px + env(safe-area-inset-bottom,0px))}
+  #p-settle .payf [hidden]{display:none}
+  #p-settle .payf input,#p-settle .payf select{background:var(--panel);border:1.5px solid var(--line-strong);font-size:18px;padding:10px 12px;min-height:46px}
+  #p-settle .payf input:focus{border-color:var(--accent);outline:none}
+  #p-settle .payf .hint{font-size:12.5px;color:var(--ink-3);margin-top:-3px}
+  #p-settle .payf .btns{display:flex;gap:8px;align-items:center}
+  #p-settle .payf .btns .primary{padding:11px 24px;font-size:15px;min-height:44px}
+  #p-settle .payf .btns .mini{padding:11px 16px;font-size:14px;min-height:44px}
+  #p-settle .backbar{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin:-8px 0 2px;font-size:14.5px;font-weight:700;color:var(--accent);text-decoration:none}
+  /* 費用頁上方的入口（只有這一個） */
+  .settle-go{display:flex;align-items:center;gap:12px;margin:2px 0 16px;padding:14px 16px;min-height:56px;border-radius:12px;background:var(--accent);color:var(--on-accent);text-decoration:none;box-shadow:var(--shadow)}
+  .settle-go b{font-size:17px}
+  .settle-go i{margin-left:auto;font-style:normal;font-size:20px;font-weight:700}
+  .settle-go:hover{background:var(--accent-ink)}
+
   mark.dmk{
     background:var(--clay);color:var(--on-accent);border-radius:5px;
     padding:1px 6px;font-weight:700;letter-spacing:.04em;
@@ -747,6 +836,7 @@
     <section>
       <h2 class="display">分帳</h2>
       <p class="sub">誰先墊了什麼就記一筆，最後系統算出誰要付誰多少。<b>大家共用同一份紀錄</b>，你新增的別人也看得到。</p>
+      <a class="settle-go" href="#settle"><b>結算</b><i aria-hidden="true">→</i></a>
 
       <div class="banner warn" id="offline"><b>離線模式：</b>這個裝置沒能連上共用紀錄，你的輸入只留在這個瀏覽器、不會同步給其他人。換個網路或重新整理再試。</div>
 
@@ -792,6 +882,47 @@
     </footer>
   </div>
 
+
+  <!-- ============ SETTLE：結算（費用頁入口進來，#settle；新版還錢整理） ============ -->
+  <div class="page" id="p-settle" hidden>
+    <section>
+      <a class="backbar" href="#cost">← 回分帳</a>
+      <h2 class="display">結算</h2>
+
+      <div class="banner warn" id="sOffline"><b>離線模式：</b>這個裝置沒能連上共用紀錄，你的輸入只留在這個瀏覽器、不會同步給其他人。換個網路或重新整理再試。</div>
+
+      <label class="mepick"><span>我是</span><select id="meSel"></select></label>
+      <div class="mine" id="mine"></div>
+    </section>
+
+    <section>
+      <h2 class="display">大家的進度</h2>
+      <div class="psum" id="progSum"></div>
+      <div class="plist" id="progList"></div>
+    </section>
+
+    <section>
+      <div class="rech"><h2 class="display">分帳紀錄</h2></div>
+      <div class="kinds" id="sExpFilter">
+        <button type="button" class="kind" data-f="me" aria-pressed="true">跟我有關 <span id="sCntMe"></span></button>
+        <button type="button" class="kind" data-f="all" aria-pressed="false">全部 <span id="sCntAll"></span></button>
+      </div>
+      <div class="exp" id="sExpList"></div>
+      <div class="empty" id="sExpEmpty">還沒有任何紀錄。</div>
+    </section>
+
+    <div id="payHold" hidden>
+      <form class="payf" id="paySheet">
+        <label class="f" id="shWhoRow"><span>誰付的</span><select id="shWho"></select></label>
+        <label class="f"><span>金額 NT$</span><input id="shAmt" type="number" inputmode="numeric" pattern="[0-9]*" min="1" step="1" required></label>
+        <div class="hint" id="shHint">可以改金額，先付一部分也行</div>
+        <div class="btns">
+          <button type="submit" class="primary" id="shOk">送出</button>
+          <button type="button" class="mini" id="shCancel">取消</button>
+        </div>
+      </form>
+    </div>
+  </div>
 </div>
 
 <nav class="tabbar" aria-label="主要分頁">
@@ -825,7 +956,7 @@
     MEMBERS = BASE.concat(extras.map(function(x){ return x.name; }));
   }
   var DEFAULT_RATE = 0.95;
-  var PAGES = ["home","stay","trip","cost"];
+  var PAGES = ["home","stay","trip","cost","settle"];   // settle＝還錢整理，沒有自己的分頁鈕，亮「費用」
 
   /* ---------- admin (roster editing is owner-only) ---------- */
   var ADMIN_TOKEN = "bk26-6g85dOwg";
@@ -862,7 +993,7 @@
     for (var i=0;i<PAGES.length;i++){
       var p = PAGES[i];
       $("p-" + p).hidden = (p !== name);
-      $("t-" + p).setAttribute("aria-selected", p === name ? "true" : "false");
+      var tab = $("t-" + p); if (tab) tab.setAttribute("aria-selected", p === (name === "settle" ? "cost" : name) ? "true" : "false");
     }
     if (window.scrollTo) window.scrollTo(0,0);
   }
@@ -1215,6 +1346,439 @@
     }
   });
 
+  /* ---------- 還錢整理（#settle 獨立頁） ----------
+     舊的費用頁（上面那段）完全沒動：結算照舊用「誰先付就還給誰」，也不看付款紀錄。
+     這一頁另外算，包在自己的函式裡，裡面的 twd / balances / settle 不會蓋掉上面的同名函式。 */
+  var SP = (function(){
+    var membersSig = "";   // 名單變了才重畫「我是」的下拉
+    /* 結算方式（2026-12 還錢整理）：
+       "net"  ＝ 先算每個人總共該分攤多少、先墊了多少，只剩「還差多少」，用最少的轉帳次數配對（這趟＝大家各付佳欣一次）。
+       "pair" ＝ 誰先付就還給誰：每兩個人之間互相欠的相抵（2026-11-09 版）。
+       兩種方式每個人「總共要拿出來的錢」都一樣，差別只在付給誰、要轉幾次。 */
+    var SETTLE_MODE = "net";
+    var payments = [];   // {id, from, to, amount(TWD), status: pending|confirmed|rejected, createdAt, confirmedAt}
+    var ME_KEY = "bkkMe", me = "", expFilter = "me";
+    var payOpen = null;  // 展開中的付款／收款表單 {mode:"pay"|"recv", who}
+    try { me = localStorage.getItem(ME_KEY) || ""; } catch(e){ me = ""; }
+
+    function twd(e){ return e.currency === "THB" ? e.amount * rate : e.amount; }
+    function ppl(e){ return (e.participants && e.participants.length) ? e.participants : MEMBERS; }
+    function livePays(){ return payments.filter(function(p){ return p.status !== "rejected"; }); }
+    /* 還錢＝付錢的人幫收錢的人「墊了一筆只有收錢的人分攤的帳」，放進同一套算法，金額自然相抵 */
+    function rowsWithPays(){
+      return expenses.concat(livePays().map(function(p){
+        return { amount: p.amount, currency: "TWD", payer: p.from, participants: [p.to] };
+      }));
+    }
+    function balances(rows){
+      var b = {}, i, j, k;
+      for (i=0;i<MEMBERS.length;i++) b[MEMBERS[i]] = 0;
+      for (j=0;j<rows.length;j++){
+        var e = rows[j], people = ppl(e), amt = twd(e);
+        if (b[e.payer] === undefined) b[e.payer] = 0;
+        b[e.payer] += amt;
+        var share = amt / people.length;
+        for (k=0;k<people.length;k++){
+          if (b[people[k]] === undefined) b[people[k]] = 0;
+          b[people[k]] -= share;
+        }
+      }
+      return b;
+    }
+    function order(n){ var i = MEMBERS.indexOf(n); return i < 0 ? 1e9 : i; }
+    function settleNet(rows){
+      var b = balances(rows), owe = [], get = [], n;
+      for (n in b){
+        if (b[n] < -0.5) owe.push({n:n, v:-b[n]});
+        else if (b[n] > 0.5) get.push({n:n, v:b[n]});
+      }
+      var by = function(x,y){ return (y.v - x.v) || (order(x.n) - order(y.n)); };
+      owe.sort(by); get.sort(by);
+      var out = [], i = 0, j = 0;
+      while (i < owe.length && j < get.length){
+        var amt = Math.min(owe[i].v, get[j].v);
+        if (amt >= 0.5) out.push({from:owe[i].n, to:get[j].n, amt:amt});
+        owe[i].v -= amt; get[j].v -= amt;
+        if (owe[i].v < 0.5) i++;
+        if (get[j].v < 0.5) j++;
+      }
+      return out;
+    }
+    function settlePair(rows){
+      var owe = {}, j, k;
+      for (j=0;j<rows.length;j++){
+        var e = rows[j], people = ppl(e), share = twd(e) / people.length;
+        for (k=0;k<people.length;k++){
+          var p = people[k];
+          if (p === e.payer) continue;
+          if (!owe[p]) owe[p] = {};
+          owe[p][e.payer] = (owe[p][e.payer] || 0) + share;
+        }
+      }
+      var out = [], seen = {}, a, c;
+      for (a in owe){
+        for (c in owe[a]){
+          var key = a < c ? a + "\u0000" + c : c + "\u0000" + a;
+          if (seen[key]) continue;
+          seen[key] = true;
+          var net = owe[a][c] - ((owe[c] && owe[c][a]) || 0);
+          if (Math.abs(net) >= 0.5) out.push(net > 0 ? {from:a, to:c, amt:net} : {from:c, to:a, amt:-net});
+        }
+      }
+      return out;
+    }
+    function settle(rows){ return SETTLE_MODE === "pair" ? settlePair(rows) : settleNet(rows); }
+
+    /* 每個人的狀態：due＝原本要付、left＝還要付、paid＝已確認、pend＝待確認；收錢的人同理 */
+    function ledger(){
+      var S = {}, before = settle(expenses), now = settle(rowsWithPays()), i;
+      function g(n){ return S[n] || (S[n] = {due:0, left:0, paid:0, pend:0, get:0, getLeft:0, recv:0, recvPend:0}); }
+      for (i=0;i<before.length;i++){ g(before[i].from).due += before[i].amt; g(before[i].to).get += before[i].amt; }
+      for (i=0;i<now.length;i++){ g(now[i].from).left += now[i].amt; g(now[i].to).getLeft += now[i].amt; }
+      var lp = livePays();
+      for (i=0;i<lp.length;i++){
+        var p = lp[i];
+        if (p.status === "confirmed"){ g(p.from).paid += p.amount; g(p.to).recv += p.amount; }
+        else { g(p.from).pend += p.amount; g(p.to).recvPend += p.amount; }
+      }
+      return { S:S, now:now, g:g };
+    }
+    function breakdown(name){
+      var shares = [], fronts = [], A = 0, B = 0, j;
+      for (j=0;j<expenses.length;j++){
+        var e = expenses[j], people = ppl(e), amt = twd(e);
+        if (people.indexOf(name) >= 0){ var s = amt / people.length; shares.push({e:e, v:s}); A += s; }
+        if (e.payer === name){ fronts.push({e:e, v:amt}); B += amt; }
+      }
+      return { shares:shares, fronts:fronts, A:A, B:B };
+    }
+
+    /* ---------- render ---------- */
+    function md(ts){ if (!ts) return ""; var d = new Date(ts); return (d.getMonth()+1) + "/" + d.getDate(); }
+    function bar(done, pend, total){
+      if (!(total > 0)) return '<div class="bar"></div>';
+      var a = Math.min(100, done / total * 100), b = Math.max(0, Math.min(100 - a, pend / total * 100));
+      return '<div class="bar"><i style="width:' + a.toFixed(1) + '%"></i><i class="p" style="width:' + b.toFixed(1) + '%"></i></div>';
+    }
+    function stTag(p){
+      if (p.status === "confirmed") return '<span class="st ok">已收到</span>';
+      if (p.status === "rejected") return '<span class="st no">說沒收到</span>';
+      return '<span class="st wait">待確認</span>';
+    }
+    function payLine(p, viewer, canAct){
+      var txt = p.from === viewer ? "付給 " + esc(p.to) : (p.to === viewer ? esc(p.from) + " 付來" : esc(p.from) + " → " + esc(p.to));
+      var act = "";
+      if (canAct && p.from === me && p.status !== "confirmed") act = '<button type="button" class="lk" data-del="' + esc(p.id) + '">' + (p.status === "pending" ? "撤回" : "刪除") + '</button>';
+      if (canAct && p.to === me && p.status === "confirmed") act = '<button type="button" class="lk" data-del="' + esc(p.id) + '">刪除</button>';
+      return '<div><span>' + md(p.createdAt) + '</span><span>' + txt + '</span><span class="amt">' + fmt(p.amount) + '</span>' + stTag(p) + act + '</div>';
+    }
+    function itemList(arr, showPayer){
+      var h = "";
+      for (var i=0;i<arr.length;i++){
+        var e = arr[i].e;
+        h += '<li><span>' + esc(e.title) + (showPayer ? '（' + (e.payer === me ? '你' : esc(e.payer)) + ' 墊）' : '') + '</span><span class="n">' + fmt(arr[i].v) + '</span></li>';
+      }
+      return '<ul>' + h + '</ul>';
+    }
+    function sumAmt(a){ var t = 0; for (var k=0;k<a.length;k++) t += a[k].amt; return t; }
+
+    function renderMine(L){
+      var box = $("mine"), pf = $("paySheet"), hadFocus = pf.contains(document.activeElement);
+      $("payHold").appendChild(pf);
+      if (!me || MEMBERS.indexOf(me) < 0){
+        payOpen = null;
+        box.innerHTML = '<div class="mine-empty">先選你的名字，這裡就只會出現你的帳：要付給誰、付了沒。</div>';
+        return;
+      }
+      var s = L.g(me), outs = [], ins = [], i, h = "";
+      for (i=0;i<L.now.length;i++){ if (L.now[i].from === me) outs.push(L.now[i]); if (L.now[i].to === me) ins.push(L.now[i]); }
+      var waitMe = payments.filter(function(p){ return p.to === me && p.status === "pending"; });
+
+      if (outs.length){
+        h += '<div><div class="lab">你還要付</div><div class="big">' + fmt(sumAmt(outs)) + '</div></div>';
+      } else if (ins.length){
+        h += '<div><div class="lab">你還會收到</div><div class="big">' + fmt(sumAmt(ins)) + '</div></div>';
+      } else if (s.pend >= 1){
+        h += '<div><div class="big done">付完了，等對方確認</div></div>';
+      } else if (s.due >= 1 || s.get >= 1){
+        h += '<div><div class="big done">' + (s.due >= 1 ? "已經付清了" : "都收齊了") + '</div></div>';
+      } else {
+        h += '<div><div class="big done">你沒有要付也沒有要收</div></div>';
+      }
+      for (i=0;i<outs.length;i++){
+        h += '<div class="tx"><span>付給 <b>' + esc(outs[i].to) + '</b></span><span class="amt">' + fmt(outs[i].amt) + '</span>'
+          + '<button type="button" class="primary sm" data-pay="' + esc(outs[i].to) + '" data-amt="' + Math.round(outs[i].amt) + '">我付了</button></div>';
+        if (payOpen && payOpen.mode === "pay" && payOpen.who === outs[i].to) h += '<div data-slot></div>';
+      }
+      if (s.due >= 1){
+        h += '<div>' + bar(s.paid, s.pend, s.due) + '<div class="bline">已付 ' + fmt(s.paid) + (s.pend >= 1 ? '・待確認 ' + fmt(s.pend) : '') + ' ／ 共 ' + fmt(s.due) + '</div></div>';
+      }
+      if (s.get >= 1){
+        h += '<div>' + bar(s.recv, s.recvPend, s.get) + '<div class="bline">已收 ' + fmt(s.recv) + (s.recvPend >= 1 ? '・待你確認 ' + fmt(s.recvPend) : '') + ' ／ 共 ' + fmt(s.get) + '</div></div>';
+      }
+      for (i=0;i<waitMe.length;i++){
+        var p = waitMe[i];
+        h += '<div class="pq"><span><b>' + esc(p.from) + '</b> ' + md(p.createdAt) + ' 說付了</span><span class="amt">' + fmt(p.amount) + '</span>'
+          + '<span class="acts"><button type="button" class="primary sm" data-ok="' + esc(p.id) + '">收到了</button>'
+          + '<button type="button" class="mini" data-no="' + esc(p.id) + '">沒收到</button></span></div>';
+      }
+      if (s.get >= 1){
+        h += '<div><button type="button" class="mini" id="recvOpen">＋ 記一筆收款</button></div>';
+        if (payOpen && payOpen.mode === "recv") h += '<div data-slot></div>';
+      }
+
+      var mine = payments.filter(function(p){ return (p.from === me || p.to === me) && !(p.to === me && p.status === "pending"); })
+        .sort(function(a,b){ return (b.createdAt||0) - (a.createdAt||0); });
+      if (mine.length){
+        h += '<div class="hist">';
+        for (i=0;i<mine.length;i++) h += payLine(mine[i], me, true);
+        h += '</div>';
+      }
+
+      var bk = breakdown(me), net = bk.A - bk.B;
+      var settledOut = s.paid + s.pend, settledIn = s.recv + s.recvPend;
+      h += '<details class="how"><summary>怎麼算的</summary><div class="calc">'
+        + '<details><summary><span class="u">你這趟分攤（' + bk.shares.length + ' 筆）</span><span class="n">' + fmt(bk.A) + '</span></summary>' + itemList(bk.shares, true) + '</details>'
+        + (bk.fronts.length ? '<details><summary><span class="u">扣掉你先墊的（' + bk.fronts.length + ' 筆）</span><span class="n">−' + fmt(bk.B) + '</span></summary>' + itemList(bk.fronts, false) + '</details>' : '')
+        + '<div class="r"><span>' + (net >= 0 ? "這趟要補" : "這趟要拿回") + '</span><span class="n">' + fmt(Math.abs(net)) + '</span></div>'
+        + (settledOut >= 1 ? '<div class="r"><span>扣掉已付（含待確認）</span><span class="n">−' + fmt(settledOut) + '</span></div>' : '')
+        + (settledIn >= 1 ? '<div class="r"><span>扣掉已收（含待確認）</span><span class="n">−' + fmt(settledIn) + '</span></div>' : '')
+        + '<div class="r tot"><span>' + (outs.length ? "還要付" : (ins.length ? "還會收到" : "剩下")) + '</span><span class="n">' + fmt(outs.length ? sumAmt(outs) : sumAmt(ins)) + '</span></div>'
+        + '</div></details>';
+      box.innerHTML = h;
+      var slot = payOpen && box.querySelector("[data-slot]");
+      if (!slot){ payOpen = null; return; }
+      slot.appendChild(pf);
+      if (hadFocus) $("shAmt").focus({ preventScroll: true });
+    }
+
+    function renderProgress(L){
+      var S = L.S, n, payers = [], getters = [], i;
+      for (n in S){ if (S[n].due >= 1 || S[n].left >= 1) payers.push(n); if (S[n].get >= 1) getters.push(n); }
+      if (!payers.length){
+        $("progSum").innerHTML = '<div class="t"><span>' + (expenses.length ? "目前打平，沒有人要付給誰。" : "記了帳之後，這裡會列出每個人的進度。") + '</span></div>';
+        $("progList").innerHTML = ""; $("progList").hidden = true; return;
+      }
+      $("progList").hidden = false;
+      var tDue = 0, tPaid = 0, tPend = 0, done = 0;
+      for (i=0;i<payers.length;i++){
+        var s = S[payers[i]]; tDue += s.due; tPaid += s.paid; tPend += s.pend;
+        if (s.left < 1 && s.pend < 1) done++;
+      }
+      getters.sort(function(a,b){ return order(a) - order(b); });
+      var head = "";
+      for (i=0;i<getters.length;i++){
+        var g = S[getters[i]];
+        head += '<div class="t"><span>' + esc(getters[i]) + ' 已收</span><b>' + fmt(g.recv) + ' ／ ' + fmt(g.get) + '</b></div>';
+      }
+      $("progSum").innerHTML = head + bar(tPaid, tPend, tDue)
+        + '<div class="bline">' + done + ' / ' + payers.length + ' 人付清' + (tPend >= 1 ? '・待確認 ' + fmt(tPend) : '') + '</div>';
+
+      var key = function(nm){ var s = S[nm]; return s.left < 1 && s.pend < 1 ? 2 : (s.left < 1 ? 1 : 0); };
+      payers.sort(function(a,b){ return (key(a) - key(b)) || (S[b].left - S[a].left) || (order(a) - order(b)); });
+      var h = "";
+      for (i=0;i<payers.length;i++){
+        var nm = payers[i], st = S[nm], k = key(nm);
+        var rt = k === 2 ? '<span class="rt ok">付清</span>' : (k === 1 ? '<span class="rt wait">待確認</span>' : '<span class="rt">還差 ' + fmt(st.left).slice(3) + '</span>');
+        var row = '<span class="nm2">' + esc(nm) + '</span>' + bar(st.paid, st.pend, st.due) + rt;
+        var hisPays = payments.filter(function(p){ return p.from === nm || p.to === nm; }).sort(function(a,b){ return (b.createdAt||0) - (a.createdAt||0); });
+        var cls = "pr" + (nm === me ? " me" : "");
+        if (hisPays.length){
+          var hist = "";
+          for (var j=0;j<hisPays.length;j++) hist += payLine(hisPays[j], nm, false);
+          h += '<details class="' + cls + '"><summary>' + row + '</summary><div class="hist">' + hist + '</div></details>';
+        } else {
+          h += '<div class="' + cls + '"><div class="h">' + row + '</div></div>';
+        }
+      }
+      $("progList").innerHTML = h;
+    }
+
+    var openExp = {};   // 分帳紀錄哪幾張卡片是展開的（畫面重畫時保留）
+    function expDetail(e, people, isPayer, isIn){
+      var tot = e.currency === "THB" ? "฿" + Math.round(e.amount).toLocaleString("en-US") + " ≈ " + fmt(twd(e)) : fmt(twd(e));
+      var cnt = people.length === MEMBERS.length ? "全員 " + people.length + " 人" : people.length + " 人";
+      var share = twd(e) / people.length;
+      return '<div class="ec-d">'
+        + '<div class="r"><span>先付</span><b>' + (isPayer ? '你' : esc(e.payer)) + '</b></div>'
+        + '<div class="r"><span>總金額</span><b class="n">' + esc(tot) + '</b></div>'
+        + (isIn ? '<div class="r me"><span>你分攤</span><b class="n">' + fmt(share) + '</b></div>' : '')
+        + '<div class="r"><span>分攤</span><b>' + cnt + '，每人 <span class="n">' + fmt(share) + '</span></b></div>'
+        + '<div class="nms">' + esc(people.join("、")) + '</div>'
+        + '<button type="button" class="del" data-id="' + esc(e.id) + '">刪除這筆</button>'
+        + '</div>';
+    }
+
+    function renderExpenses(){
+      var meOk = !!me && MEMBERS.indexOf(me) >= 0;
+      var mineOnly = expFilter === "me" && meOk;
+      var sorted = expenses.slice().sort(function(a,b){ return (b.createdAt||0) - (a.createdAt||0); });
+      var html = "", shown = 0, cMe = 0;
+      for (var j=0;j<sorted.length;j++){
+        var e = sorted[j], people = ppl(e);
+        var isPayer = meOk && e.payer === me, isIn = meOk && people.indexOf(me) >= 0;
+        var related = isPayer || isIn;
+        if (related) cMe++;
+        if (mineOnly && !related) continue;
+        shown++;
+        /* 跟我有關：金額＝我的分攤；我先付但沒分攤＝金色「代墊」＋總額。全部：一律總額 */
+        var amt;
+        if (mineOnly && isIn) amt = '<span class="a">' + fmt(twd(e) / people.length) + '</span>';
+        else if (mineOnly) amt = '<span class="a pay"><span class="k">代墊</span>' + fmt(twd(e)) + '</span>';
+        else amt = '<span class="a">' + fmt(twd(e)) + '</span>';
+        var op = !!openExp[e.id];
+        html += '<div class="ec' + (op ? ' open' : '') + '" data-id="' + esc(e.id) + '">'
+          + '<div class="ec-h" role="button" tabindex="0" aria-expanded="' + op + '">'
+          + '<span class="t">' + esc(e.title) + '</span>' + amt + '<i class="cv" aria-hidden="true">›</i>'
+          + '</div>'
+          + (op ? expDetail(e, people, isPayer, isIn) : '')
+          + '</div>';
+      }
+      $("sExpList").innerHTML = html;
+      $("sExpEmpty").hidden = shown > 0;
+      $("sCntAll").textContent = expenses.length;
+      $("sCntMe").textContent = meOk ? cMe : "";
+      $("sExpFilter").hidden = !meOk;
+    }
+
+    function renderMeSel(){
+      var sel = $("meSel"), opt = '<option value="">選你的名字</option>';
+      for (var i=0;i<MEMBERS.length;i++) opt += '<option value="' + esc(MEMBERS[i]) + '">' + esc(MEMBERS[i]) + '</option>';
+      sel.innerHTML = opt;
+      sel.value = MEMBERS.indexOf(me) >= 0 ? me : "";
+    }
+
+    function renderS(){
+      var L = ledger();
+      renderMine(L);
+      renderProgress(L);
+      renderExpenses();
+    }
+
+    /* ---------- actions ---------- */
+    $("meSel").addEventListener("change", function(){
+      me = $("meSel").value; payOpen = null;
+      try { if (me) localStorage.setItem(ME_KEY, me); else localStorage.removeItem(ME_KEY); } catch(e){}
+      render();
+    });
+    $("sExpFilter").addEventListener("click", function(ev){
+      var b = ev.target.closest(".kind"); if (!b) return;
+      expFilter = b.getAttribute("data-f");
+      var all = $("sExpFilter").querySelectorAll(".kind");
+      for (var i=0;i<all.length;i++) all[i].setAttribute("aria-pressed", all[i] === b ? "true" : "false");
+      renderExpenses();
+    });
+    $("sExpList").addEventListener("click", function(ev){
+      var btn = ev.target.closest(".del");
+      if (!btn){
+        var hd = ev.target.closest(".ec-h"); if (hd) toggleExp(hd.parentNode.getAttribute("data-id"), false);
+        return;
+      }
+      var id = btn.getAttribute("data-id"), e = null;
+      for (var i=0;i<expenses.length;i++) if (expenses[i].id === id) e = expenses[i];
+      if (!e) return;
+      if (!confirm("刪除「" + e.title + "」？這個動作沒辦法復原。")) return;
+      if (db){
+        db.doc("expenses/" + id).delete().catch(function(){ alert("刪除沒有成功，請再試一次。"); });
+      } else {
+        expenses = expenses.filter(function(x){ return x.id !== id; }); render();
+      }
+    });
+    function toggleExp(cid, refocus){
+      if (openExp[cid]) delete openExp[cid]; else openExp[cid] = 1;
+      renderExpenses();
+      var again = refocus && $("sExpList").querySelector('.ec[data-id="' + cid + '"] .ec-h');
+      if (again) again.focus({ preventScroll: true });
+    }
+    $("sExpList").addEventListener("keydown", function(ev){
+      if (ev.key !== "Enter" && ev.key !== " ") return;
+      var hd = ev.target.closest(".ec-h"); if (!hd || ev.target !== hd) return;
+      ev.preventDefault(); toggleExp(hd.parentNode.getAttribute("data-id"), true);
+    });
+
+    /* 付款／收款表單：在按鈕正下方原地展開（不用浮動視窗，嵌在很高的 iframe 裡也看得到）。
+       「我付了」記成待確認；收錢的人自己記的直接算已收到 */
+    function openSheet(mode, who, amt){
+      if (!me) return;
+      if (payOpen && payOpen.mode === mode && (mode === "recv" || payOpen.who === who)){ closeSheet(); return; }
+      payOpen = { mode: mode, who: who || "" };
+      var opt = "";
+      for (var i=0;i<MEMBERS.length;i++) if (MEMBERS[i] !== me) opt += '<option value="' + esc(MEMBERS[i]) + '">' + esc(MEMBERS[i]) + '</option>';
+      $("shWho").innerHTML = opt;
+      if (who) $("shWho").value = who;
+      $("shWhoRow").hidden = mode === "pay";
+      $("shHint").hidden = mode !== "pay";
+      $("shAmt").value = amt ? amt : "";
+      render();
+      if (!payOpen) return;
+      $("paySheet").scrollIntoView({ block: "nearest" });
+      $("shAmt").focus({ preventScroll: true });
+    }
+    function closeSheet(){ payOpen = null; render(); }
+    $("shCancel").addEventListener("click", closeSheet);
+    $("paySheet").addEventListener("submit", function(ev){
+      ev.preventDefault();
+      if (!payOpen) return;
+      var amt = Math.round(parseFloat($("shAmt").value)), who = $("shWho").value, shMode = payOpen.mode;
+      if (!(amt >= 1) || amt > 200000 || !who || !me || who === me) return;
+      var now = Date.now();
+      var rec = shMode === "pay"
+        ? { from: me, to: who, amount: amt, status: "pending", by: me, createdAt: now }
+        : { from: who, to: me, amount: amt, status: "confirmed", by: me, createdAt: now, confirmedAt: now };
+      if (db){
+        db.collection("payments").add(rec).catch(function(){ alert("沒有存成功，請再試一次。"); });
+      } else {
+        rec.id = "local-" + now; payments.push(rec);
+      }
+      closeSheet();
+    });
+    function setPay(id, status){
+      if (db){
+        db.doc("payments/" + id).update({ status: status, confirmedAt: Date.now() }).catch(function(){ alert("沒有存成功，請再試一次。"); });
+      } else {
+        for (var i=0;i<payments.length;i++) if (payments[i].id === id){ payments[i].status = status; payments[i].confirmedAt = Date.now(); }
+        render();
+      }
+    }
+    function delPay(id){
+      if (db){
+        db.doc("payments/" + id).delete().catch(function(){ alert("刪除沒有成功，請再試一次。"); });
+      } else {
+        payments = payments.filter(function(x){ return x.id !== id; }); render();
+      }
+    }
+    /* 撤回／刪除要按兩次（不跳系統確認框） */
+    var armed = null, armT = null;
+    $("p-settle").addEventListener("click", function(ev){
+      var t = ev.target.closest("[data-pay],[data-ok],[data-no],[data-del],#recvOpen");
+      if (!t) return;
+      if (t.id === "recvOpen") return openSheet("recv");
+      if (t.hasAttribute("data-pay")) return openSheet("pay", t.getAttribute("data-pay"), t.getAttribute("data-amt"));
+      if (t.hasAttribute("data-ok")) return setPay(t.getAttribute("data-ok"), "confirmed");
+      if (t.hasAttribute("data-no")) return setPay(t.getAttribute("data-no"), "rejected");
+      var id = t.getAttribute("data-del");
+      if (armed !== id){
+        armed = id; t.textContent = "再按一次";
+        clearTimeout(armT); armT = setTimeout(function(){ armed = null; render(); }, 3000);
+        return;
+      }
+      armed = null; clearTimeout(armT); delPay(id);
+    });
+
+    return {
+      render: function(){
+        var sig = MEMBERS.join("|");
+        if (sig !== membersSig){ membersSig = sig; renderMeSel(); }
+        $("sOffline").classList.toggle("on", $("offline").classList.contains("on"));
+        renderS();
+      },
+      setPayments: function(list){ payments = list; }
+    };
+  })();
+  /* 原本的 render()（舊費用頁）照跑，再順便更新還錢整理頁 */
+  var renderCost = render;
+  render = function(){ renderCost(); SP.render(); };
+
   var rateInput = $("fRate"), rateTimer = null;
   rateInput.value = DEFAULT_RATE;
   rateInput.addEventListener("input", function(){
@@ -1409,6 +1973,21 @@
     }
     expenses = next; render();
   }, function(){ $("offline").classList.add("on"); });
+
+  db.collection("payments").onSnapshot(function(snap){
+    var next = [];
+    for (var i=0;i<snap.docs.length;i++){
+      var d = snap.docs[i], data = d.data() || {};
+      if (typeof data.from !== "string" || typeof data.to !== "string" || !(typeof data.amount === "number" && data.amount > 0)) continue;
+      next.push({
+        id: d.id, from: data.from, to: data.to, amount: data.amount,
+        status: (data.status === "confirmed" || data.status === "rejected") ? data.status : "pending",
+        createdAt: typeof data.createdAt === "number" ? data.createdAt : 0,
+        confirmedAt: typeof data.confirmedAt === "number" ? data.confirmedAt : 0
+      });
+    }
+    SP.setPayments(next); render();
+  }, function(){});
 
   db.collection("posts").onSnapshot(function(snap){
     var next = [];
