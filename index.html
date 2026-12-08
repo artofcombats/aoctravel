@@ -395,6 +395,16 @@
   #p-settle .payf .btns{display:flex;gap:8px;align-items:center}
   #p-settle .payf .btns .primary{padding:11px 24px;font-size:15px;min-height:44px}
   #p-settle .payf .btns .mini{padding:11px 16px;font-size:14px;min-height:44px}
+  #p-settle .pinfo{background:var(--panel-2);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+  #p-settle .pinfo .ph{font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:2px}
+  #p-settle .pinfo .acct{display:flex;align-items:center;gap:10px;margin-top:4px}
+  #p-settle .pinfo .acct b{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-size:17px;letter-spacing:.02em}
+  #p-settle .pinfo .pcopy{margin-left:auto;min-height:36px;padding:7px 12px;font-size:13px}
+  #p-settle .pinfo .pcopy.done{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  #p-settle .pinfo .pnote{font-size:12.5px;color:var(--ink-3)}
+  #p-settle .pinfo.own{font-size:13px;color:var(--ink-2)}
+  #p-settle .pinfo.own .ph{color:var(--ink-3)}
+  #p-settle .pinfo.own .acct b{font-size:15px}
   #p-settle .backbar{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin:-8px 0 2px;font-size:14.5px;font-weight:700;color:var(--accent);text-decoration:none}
   /* 費用頁上方的入口（只有這一個） */
   .settle-go{display:flex;align-items:center;gap:12px;margin:2px 0 16px;padding:14px 16px;min-height:56px;border-radius:12px;background:var(--accent);color:var(--on-accent);text-decoration:none;box-shadow:var(--shadow)}
@@ -1359,6 +1369,20 @@
     var payments = [];   // {id, from, to, amount(TWD), status: pending|confirmed|rejected, createdAt, confirmedAt}
     var ME_KEY = "bkkMe", me = "", expFilter = "me";
     var payOpen = null;  // 展開中的付款／收款表單 {mode:"pay"|"recv", who}
+    var payinfo = null;  // 匯款資訊（trips/bkk2026/payinfo/main，網頁只能讀）；讀不到就是 null，整張卡不顯示
+    function payCard(mineView){
+      var pi = payinfo;
+      if (!pi || typeof pi.account !== "string" || !pi.account.replace(/\D/g, "")) return "";
+      var digits = pi.account.replace(/\D/g, "");
+      var bank = (pi.bank ? esc(pi.bank) : "") + (pi.bankCode ? "（" + esc(pi.bankCode) + "）" : "") + (pi.branch ? "・" + esc(pi.branch) : "");
+      return '<div class="pinfo' + (mineView ? ' own' : '') + '">'
+        + '<div class="ph">' + (mineView ? "大家看到的匯款資訊" : "匯款資訊") + '</div>'
+        + (bank ? '<div>' + bank + '</div>' : '')
+        + (pi.name ? '<div>戶名 ' + esc(pi.name) + '</div>' : '')
+        + '<div class="acct"><b>' + esc(pi.account) + '</b><button type="button" class="mini pcopy" data-acct="' + esc(digits) + '">複製帳號</button></div>'
+        + (pi.note ? '<div class="pnote">' + esc(pi.note) + '</div>' : '')
+        + '</div>';
+    }
     try { me = localStorage.getItem(ME_KEY) || ""; } catch(e){ me = ""; }
 
     function twd(e){ return e.currency === "THB" ? e.amount * rate : e.amount; }
@@ -1509,6 +1533,7 @@
         h += '<div class="tx"><span>付給 <b>' + esc(outs[i].to) + '</b></span><span class="amt">' + fmt(outs[i].amt) + '</span>'
           + '<button type="button" class="primary sm" data-pay="' + esc(outs[i].to) + '" data-amt="' + Math.round(outs[i].amt) + '">我付了</button></div>';
         if (payOpen && payOpen.mode === "pay" && payOpen.who === outs[i].to) h += '<div data-slot></div>';
+        if (payinfo && payinfo.name === outs[i].to) h += payCard(false);
       }
       if (s.due >= 1){
         h += '<div>' + bar(s.paid, s.pend, s.due) + '<div class="bline">已付 ' + fmt(s.paid) + (s.pend >= 1 ? '・待確認 ' + fmt(s.pend) : '') + ' ／ 共 ' + fmt(s.due) + '</div></div>';
@@ -1526,6 +1551,7 @@
         h += '<div><button type="button" class="mini" id="recvOpen">＋ 記一筆收款</button></div>';
         if (payOpen && payOpen.mode === "recv") h += '<div data-slot></div>';
       }
+      if (payinfo && payinfo.name === me) h += payCard(true);
 
       var mine = payments.filter(function(p){ return (p.from === me || p.to === me) && !(p.to === me && p.status === "pending"); })
         .sort(function(a,b){ return (b.createdAt||0) - (a.createdAt||0); });
@@ -1747,6 +1773,19 @@
         payments = payments.filter(function(x){ return x.id !== id; }); render();
       }
     }
+    /* 複製帳號：只複製數字 */
+    $("p-settle").addEventListener("click", function(ev){
+      var b = ev.target.closest(".pcopy"); if (!b) return;
+      var txt = b.getAttribute("data-acct") || "";
+      function done(){ b.textContent = "已複製"; b.classList.add("done"); setTimeout(function(){ b.textContent = "複製帳號"; b.classList.remove("done"); }, 1600); }
+      function fallback(){
+        var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta);
+        ta.select(); try { document.execCommand("copy"); done(); } catch(e){} document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback);
+      else fallback();
+    });
     /* 撤回／刪除要按兩次（不跳系統確認框） */
     var armed = null, armT = null;
     $("p-settle").addEventListener("click", function(ev){
@@ -1772,7 +1811,8 @@
         $("sOffline").classList.toggle("on", $("offline").classList.contains("on"));
         renderS();
       },
-      setPayments: function(list){ payments = list; }
+      setPayments: function(list){ payments = list; },
+      setPayinfo: function(d){ payinfo = d && typeof d === "object" ? d : null; }
     };
   })();
   /* 原本的 render()（舊費用頁）照跑，再順便更新還錢整理頁 */
@@ -1988,6 +2028,10 @@
     }
     SP.setPayments(next); render();
   }, function(){});
+
+  db.doc("payinfo/main").onSnapshot(function(snap){
+    SP.setPayinfo(snap.exists ? snap.data() : null); render();
+  }, function(){ SP.setPayinfo(null); render(); });
 
   db.collection("posts").onSnapshot(function(snap){
     var next = [];
