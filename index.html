@@ -339,14 +339,18 @@
   #p-settle .st.wait{background:var(--gold-soft);color:var(--gold)}
   #p-settle .st.no{background:var(--clay-soft);color:var(--clay)}
   #p-settle .lk{background:none;border:none;padding:2px 4px;font-size:12.5px;color:var(--ink-3);text-decoration:underline;cursor:pointer}
-  #p-settle details.how summary{cursor:pointer;font-size:13.5px;color:var(--accent);font-weight:700;list-style:none}
-  #p-settle details.how summary::-webkit-details-marker{display:none}
-  #p-settle details.how summary::before{content:"▸ "}
-  #p-settle details.how[open] summary::before{content:"▾ "}
+  /* 三角形自己畫（不用原生 marker，iOS Safari 才一致）：收起 ▸、展開 ▾；只管自己那一層（>），不會影響裡面的小標 */
+  #p-settle details.how > summary{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13.5px;color:var(--accent);font-weight:700;list-style:none}
+  #p-settle details.how > summary::-webkit-details-marker{display:none}
+  #p-settle details.how > summary::before,#p-settle .calc details > summary::before{content:"";display:block;width:1em;height:1em;flex:none;align-self:center;background:currentColor;clip-path:polygon(32% 22%,32% 78%,78% 50%);transition:transform .15s}
+  #p-settle details.how[open] > summary::before,#p-settle .calc details[open] > summary::before{transform:rotate(90deg)}
   #p-settle .calc{margin-top:8px;display:flex;flex-direction:column;gap:2px;font-size:14px}
-  #p-settle .calc details summary{display:flex;justify-content:space-between;gap:10px;padding:5px 0;cursor:pointer;list-style:none}
-  #p-settle .calc details summary::-webkit-details-marker{display:none}
-  #p-settle .calc .r{display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+  /* 怎麼算的：每一列同一個格子＝三角形欄 1em｜文字｜金額靠右，左右邊線對齊 */
+  #p-settle .calc details > summary,#p-settle .calc .r{display:grid;grid-template-columns:1em minmax(0,1fr) auto;column-gap:6px;align-items:baseline;padding:5px 0}
+  #p-settle .calc details > summary{cursor:pointer;list-style:none}
+  #p-settle .calc details > summary::-webkit-details-marker{display:none}
+  #p-settle .calc .r::before{content:""}
+  #p-settle .calc .n{text-align:right}
   #p-settle .calc .r.tot{border-top:1px solid var(--line-strong);font-weight:700;margin-top:2px;padding-top:7px}
   #p-settle .calc .n{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
   #p-settle .calc .u{text-decoration:underline dotted;text-underline-offset:3px}
