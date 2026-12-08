@@ -905,13 +905,13 @@
       <div class="mine" id="mine"></div>
     </section>
 
-    <section>
+    <section id="sProgSec">
       <h2 class="display">大家的進度</h2>
       <div class="psum" id="progSum"></div>
       <div class="plist" id="progList"></div>
     </section>
 
-    <section>
+    <section id="sExpSec">
       <div class="rech"><h2 class="display">分帳紀錄</h2></div>
       <div class="kinds" id="sExpFilter">
         <button type="button" class="kind" data-f="me" aria-pressed="true">跟我有關 <span id="sCntMe"></span></button>
@@ -1674,7 +1674,16 @@
       sel.value = MEMBERS.indexOf(me) >= 0 ? me : "";
     }
 
+    /* 選了「我是」：個人卡 → 分帳紀錄 → 大家的進度；沒選：維持 個人卡 → 大家的進度 → 分帳紀錄。只搬位置，順序對了就不動 */
+    function placeSections(){
+      var meOk = !!me && MEMBERS.indexOf(me) >= 0;
+      var prog = $("sProgSec"), ex = $("sExpSec");
+      var expFirst = !!(prog.compareDocumentPosition(ex) & Node.DOCUMENT_POSITION_PRECEDING);
+      if (meOk && !expFirst) prog.parentNode.insertBefore(ex, prog);
+      else if (!meOk && expFirst) prog.parentNode.insertBefore(prog, ex);
+    }
     function renderS(){
+      placeSections();
       var L = ledger();
       renderMine(L);
       renderProgress(L);
